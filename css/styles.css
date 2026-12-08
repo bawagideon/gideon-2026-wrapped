@@ -1069,6 +1069,75 @@ button {
   margin: 0;
 }
 
+/* Chapter index — quick navigation without forcing a long scroll */
+.chapter-index {
+  margin-top: 22px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.015));
+}
+.chapter-index-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.chapter-index-kicker,
+.chapter-index-caption,
+.chapter-index-number,
+.chapter-index-month {
+  font-family: var(--font-mono);
+  font-size: .74rem;
+  letter-spacing: .045em;
+}
+.chapter-index-kicker { color: var(--accent); font-weight: 700; }
+.chapter-index-caption { color: var(--ink-dim); }
+.chapter-index-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+.chapter-index-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid rgba(245,242,235,.08);
+  border-radius: 12px;
+  background: rgba(11,13,16,.46);
+  text-decoration: none;
+  transition: border-color .18s ease, transform .18s ease, background .18s ease;
+}
+.chapter-index-item:hover,
+.chapter-index-item:focus-visible {
+  border-color: var(--border-strong);
+  background: var(--accent-soft);
+  transform: translateY(-1px);
+  outline: none;
+}
+.chapter-index-number { color: var(--accent); flex: 0 0 auto; }
+.chapter-index-copy { display: flex; flex-direction: column; min-width: 0; gap: 2px; }
+.chapter-index-title { color: var(--ink); font-size: .84rem; line-height: 1.25; font-weight: 600; }
+.chapter-index-month { color: var(--ink-dim); font-size: .67rem; }
+.chapter-index-arrow { margin-left: auto; color: var(--emerald); flex: 0 0 auto; }
+.capsule-empty { padding: 10px 2px; color: var(--ink-dim); font-size: .9rem; }
+.poll-pick {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  font: 700 .68rem var(--font-mono);
+  letter-spacing: .04em;
+  color: var(--ink-dim);
+}
+.poll-option.is-selected .poll-pick { color: var(--accent); }
+.poll-option.is-selected { background: rgba(245,185,66,.09); }
+
+@media (max-width: 520px) {
+  .chapter-index-list { grid-template-columns: 1fr; }
+  .chapter-index { padding: 13px; }
+  .chapter-index-item { min-height: 54px; }
+}
+
 /* Toast */
 .toast {
   position: fixed;
