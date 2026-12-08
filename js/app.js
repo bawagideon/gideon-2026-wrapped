@@ -18,7 +18,9 @@ function loadState() {
       reactions: parsed.reactions || {},
       userReacted: parsed.userReacted || {},
       pollVote: parsed.pollVote || null,
-      capsules: Array.isArray(parsed.capsules) ? parsed.capsules : [],
+      capsules: Array.isArray(parsed.capsules)
+        ? parsed.capsules.filter((entry) => entry && entry.text !== "Turn Deep Roots into a daily mobile knowledge habit in 2027")
+        : [],
     };
   } catch {
     return fallback;
