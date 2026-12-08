@@ -3,7 +3,7 @@ export const HERO_DATA = {
   title: "2026, Pressed to Vinyl",
   eyebrow: "SIDE A · GIDEON BAWA · LAGOS → GLOBAL REMOTE",
   subtitle:
-    "A year in code, systems, and sound — from self-taught keyboard sessions in Lagos to 70+ shipped repositories.",
+    "A year in code, systems, and sound — from self-taught keyboard sessions in Lagos to 70+ shipped repositories. Still in motion.",
   avatar: "assets/gideon-avatar.webp",
   stats: [
     { value: "72+", label: "2026 Repos Shipped" },
@@ -163,18 +163,18 @@ export const MOMENTS = [
   {
     id: "moment-7",
     trackNumber: "07",
-    month: "December 2026",
+    month: "December 2026 · so far",
     title: "Deep Roots & Grounded Audio Knowledge",
     metric: "6",
     metricNumeric: 6,
     metricSuffix: "",
     metricLabel: "Knowledge Lenses + Synth Audio",
     oneLiner:
-      "Closed out 2026 shipping Deep Roots and refining Bible Rhema AI — turning everyday curiosity into citation-backed knowledge graphs and synthesized sound.",
+      "As the year keeps unfolding, Deep Roots and Bible Rhema AI bring together everyday curiosity, citation-backed knowledge, and synthesized sound.",
     image: "assets/moment-07-deep-roots.png",
     imageAlt: "Screenshot of Deep Roots AI knowledge discovery platform",
     imageHotspotHint: "Tap photo to reveal behind-the-build story",
-    revealTitle: "Closing the Year Full Circle",
+    revealTitle: "A New Layer of Curiosity",
     revealStory:
       "Deep Roots decomposes anything you snap, paste, or type across six human lenses with an Evidence & Claims Ledger separating established facts from open questions—bringing 2026 full circle alongside procedural Web Audio in Bible Rhema AI.",
     techTags: ["Knowledge Graph", "Evidence Ledger", "Zod Schemas", "Web Audio"],
@@ -196,9 +196,9 @@ export const REACTION_TYPES = [
 export const POLL_DATA = {
   question: "Which 2026 build should I scale furthest in 2027?",
   options: [
-    { id: "deep-roots", label: "Deep Roots (Evidence Knowledge Graph)", baseVotes: 14 },
-    { id: "omnibiz", label: "OmniBiz AI (WhatsApp Commerce + Paystack)", baseVotes: 11 },
-    { id: "jibor", label: "Jibor Savings (Community Agro-Thrift)", baseVotes: 9 },
-    { id: "cutline", label: "Cutline & LAMS (Creator AI Studio)", baseVotes: 8 },
+    { id: "deep-roots", label: "Deep Roots (Evidence Knowledge Graph)" },
+    { id: "omnibiz", label: "OmniBiz AI (WhatsApp Commerce + Paystack)" },
+    { id: "jibor", label: "Jibor Savings (Community Agro-Thrift)" },
+    { id: "cutline", label: "Cutline & LAMS (Creator AI Studio)" },
   ],
 };
