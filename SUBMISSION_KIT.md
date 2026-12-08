@@ -19,7 +19,7 @@ Use the exact fields below on the **Submit Project** page (`https://app.joinhand
   Upload: `c:\Users\DELL\Documents\New folder\submission\handshake-cover-1800x1200.png`
 
 - **Project Description** *(426 / 500 characters — answers whose year, how visitors interact, and what you learned/are proud of)*:
-  `I reviewed my 2026 as a Lagos AI engineer & self-taught keyboardist who shipped 72+ repos across 7 defining tracks. Visitors tap any project photo to reveal the behind-the-build story, play a unique Web Audio synth chord per track, react with emojis, vote in a browser-saved 2027 poll, and export a PNG Wrapped card. I'm proudest of pairing mobile-first performance (0px overflow) with zero-dependency browser audio synthesis.`
+  `I reviewed my 2026 as a Lagos AI engineer and self-taught keyboardist across 7 defining tracks. Visitors tap project covers to reveal the story behind each build, play original Web Audio chords, react to moments, save a private 2027 direction pick in their browser, and export a PNG Wrapped card. I'm proud of combining a distinctive code-and-music concept with a mobile-first, dependency-light experience.`
 
 - **Share to Showcase Toggle**:
   **MUST BE ENABLED ("Share to Showcase")** — per Handshake's Official Rules & Submit page, only public Showcase entries earn the AI Project Builder badge and are entered into the $1,000 challenge.
