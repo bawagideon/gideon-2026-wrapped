@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>2026, Pressed to Vinyl — Gideon Bawa's Year in Review</title>
+    <meta
+      name="description"
+      content="An interactive 2026 Year in Review web app by Gideon Bawa — bridging self-taught Lagos keyboard sessions with 70+ shipped AI, WebGL, and full-stack repositories."
+    />
+    <meta name="theme-color" content="#0B0D10" />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="2026, Pressed to Vinyl — Gideon Bawa's Year in Review" />
+    <meta
+      property="og:description"
+      content="7 tracks, 72+ shipped repos, 50 revenue simulators, and live Web Audio chords. Tap any track cover to reveal the behind-the-build story and vote on what scales in 2027."
+    />
+    <meta property="og:url" content="https://bawagideon.github.io/gideon-2026-wrapped/" />
+    <meta property="og:image" content="https://bawagideon.github.io/gideon-2026-wrapped/assets/og-cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="2026, Pressed to Vinyl — Gideon Bawa's Year in Review" />
+    <meta
+      name="twitter:description"
+      content="Tap any 2026 track photo to reveal the behind-the-build story, hear its Web Audio synth chord, and vote on what scales in 2027."
+    />
+    <meta name="twitter:image" content="https://bawagideon.github.io/gideon-2026-wrapped/assets/og-cover.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#story-root">Skip to 2026 story</a>
+
+    <!-- Sticky Story Progress & Studio Controls -->
+    <header class="story-chrome" id="story-chrome">
+      <div class="progress-segments" id="progress-segments" role="tablist" aria-label="2026 Story Chapters"></div>
+      <div class="chrome-bar">
+        <div class="chrome-brand">
+          <span class="vinyl-dot" aria-hidden="true"></span>
+          <span class="chrome-title">2026</span>
+          <span class="chrome-step" id="chrome-step-label">INTRO</span>
+        </div>
+        <div class="chrome-actions">
+          <button
+            type="button"
+            class="pill-btn"
+            id="audio-toggle-btn"
+            aria-pressed="false"
+            title="Toggle interactive Web Audio studio synth"
+          >
+            <span class="btn-icon" aria-hidden="true">🎹</span>
+            <span id="audio-toggle-text">Sound: Off</span>
+          </button>
+          <button
+            type="button"
+            class="pill-btn pill-btn--ghost"
+            id="nav-next-btn"
+            title="Jump to next chapter"
+          >
+            Next ↓
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="story-root">
+      <!-- SECTION 0: TITLE SCREEN -->
+      <section class="story-section hero-section" id="hero" data-step-index="0" data-step-label="INTRO">
+        <div class="section-inner hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow-row">
+              <span class="year-badge">2026</span>
+              <span class="eyebrow-text" id="hero-eyebrow">SIDE A · GIDEON BAWA · LAGOS → GLOBAL REMOTE</span>
+            </div>
+            <h1 class="hero-title" id="hero-title">
+              2026, <span class="serif-italic accent-text">Pressed to Vinyl</span>
+            </h1>
+            <p class="hero-subtitle" id="hero-subtitle">
+              A year in code, systems, and sound — from self-taught keyboard sessions in Lagos to 70+ shipped repositories.
+            </p>
+
+            <div class="hero-stats" id="hero-stats" aria-label="2026 highlight metrics"></div>
+
+            <div class="hero-cta-row">
+              <a href="#moment-1" class="primary-btn" id="start-story-btn">
+                Play My 2026 Story <span aria-hidden="true">↓</span>
+              </a>
+              <button type="button" class="secondary-btn" id="hero-play-chord-btn">
+                ♪ Hear Opening Chord
+              </button>
+            </div>
+            <p class="hero-hint">
+              ✦ Interactive guide: Tap any track screenshot below to reveal the behind-the-build story.
+            </p>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <div class="vinyl-sleeve-card">
+              <div class="vinyl-disc" id="hero-vinyl-disc">
+                <div class="vinyl-grooves"></div>
+                <div class="vinyl-sheen"></div>
+                <div class="vinyl-label">
+                  <span class="vinyl-label-brand">GIDEON BAWA</span>
+                  <span class="vinyl-spindle"></span>
+                  <span class="vinyl-label-year">2026 · LP</span>
+                </div>
+              </div>
+              <div class="sleeve-footer">
+                <span class="sleeve-kicker">EDITION 01 / LAGOS</span>
+                <span class="sleeve-meta">7 TRACKS · WEB AUDIO · LIVE DEMOS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTIONS 1-7: CHRONOLOGICAL MOMENTS (rendered cleanly from js/data.js) -->
+      <div id="moments-container"></div>
+
+      <!-- SECTION 8: CLOSING SCREEN ("SIDE B: THANK YOU & HELLO 2027") -->
+      <section class="story-section finale-section" id="finale" data-step-index="8" data-step-label="FINALE">
+        <div class="section-inner finale-inner">
+          <div class="track-header">
+            <span class="track-pill track-pill--emerald">SIDE B · CLOSING TRACK</span>
+            <span class="track-month">DECEMBER 2026 → 2027</span>
+          </div>
+
+          <h2 class="finale-title">
+            Thank You for Spinning My <span class="serif-italic accent-text">2026</span>
+          </h2>
+          <p class="finale-lead">
+            To everyone who tested a simulator, trusted a sprint deadline, jammed on keys, or built alongside me—every commit and chord this year taught me that great software feels alive when craft meets reliability.
+          </p>
+
+          <!-- Interactive 7-Chord 2026 Keyboard -->
+          <div class="studio-card">
+            <div class="studio-card-head">
+              <div>
+                <h3 class="card-heading">Play My 2026 in 7 Chords</h3>
+                <p class="card-sub">
+                  Each moment of 2026 maps to a synthesized Rhodes chord. Tap any key or play the full progression.
+                </p>
+              </div>
+              <button type="button" class="primary-btn primary-btn--sm" id="play-progression-btn">
+                ▶ Play Full 2026 Progression
+              </button>
+            </div>
+            <div class="synth-keys" id="synth-keys" role="group" aria-label="2026 7-track keyboard"></div>
+          </div>
+
+          <!-- Two-Column Interactive Finale Grid: Poll + 2027 Memory Capsule -->
+          <div class="finale-interactive-grid">
+            <!-- Visitor Poll -->
+            <div class="studio-card">
+              <div class="studio-card-top-badge">VISITOR POLL · SAVES IN BROWSER</div>
+              <h3 class="card-heading" id="poll-question">Which 2026 build should I scale furthest in 2027?</h3>
+              <p class="card-sub">
+                Tap an option to cast your vote. Results update live and stay saved after a refresh.
+              </p>
+              <div class="poll-options" id="poll-options" role="radiogroup" aria-labelledby="poll-question"></div>
+              <p class="storage-note" id="poll-status-note">
+                Saved locally in your browser · No account, email, or phone number required.
+              </p>
+            </div>
+
+            <!-- 2027 Memory Capsule (Extension) -->
+            <div class="studio-card">
+              <div class="studio-card-top-badge">2027 MEMORY CAPSULE · NO PRIVATE DATA</div>
+              <h3 class="card-heading">Leave a 2027 Build Prompt or Note</h3>
+              <p class="card-sub">
+                What should I build next in 2027? Drop a short public-style note (no emails or phone numbers).
+              </p>
+              <form id="capsule-form" class="capsule-form">
+                <label class="sr-only" for="capsule-input">Your 2027 build idea or note</label>
+                <input
+                  type="text"
+                  id="capsule-input"
+                  class="capsule-input"
+                  maxlength="140"
+                  placeholder="e.g. Build a live AI music stem analyzer!"
+                  autocomplete="off"
+                />
+                <button type="submit" class="primary-btn primary-btn--sm">Save Note</button>
+              </form>
+              <ul class="capsule-list" id="capsule-list" aria-live="polite"></ul>
+            </div>
+          </div>
+
+          <!-- Share & Export Wrapped Card -->
+          <div class="share-panel">
+            <div class="share-panel-copy">
+              <h3 class="card-heading">Take a Piece of 2026 With You</h3>
+              <p class="card-sub">
+                Download a custom 1080×1350 PNG Vinyl Summary Card or share this interactive year in review.
+              </p>
+            </div>
+            <div class="share-actions">
+              <button type="button" class="primary-btn" id="download-card-btn">
+                ↓ Download 2026 Card (PNG)
+              </button>
+              <button type="button" class="secondary-btn" id="share-link-btn">
+                ↗ Copy / Share Link
+              </button>
+            </div>
+          </div>
+
+          <!-- Public Links Footer -->
+          <footer class="finale-footer">
+            <div class="footer-links">
+              <a href="https://gideonbawa-website.netlify.app/" target="_blank" rel="noopener noreferrer">
+                3D Portfolio ↗
+              </a>
+              <a href="https://github.com/bawagideon" target="_blank" rel="noopener noreferrer">
+                GitHub (@bawagideon) ↗
+              </a>
+              <a href="https://www.linkedin.com/in/gideon-bawa-52894a388/" target="_blank" rel="noopener noreferrer">
+                LinkedIn ↗
+              </a>
+              <a href="#hero">Back to Top ↑</a>
+            </div>
+            <p class="footer-meta">
+              Built by Gideon Bawa for the 2026 Year in Review Challenge · Lagos, Nigeria
+            </p>
+          </footer>
+        </div>
+      </section>
+    </main>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <!-- Offscreen Canvas for PNG Wrapped Card Export -->
+    <canvas id="wrapped-export-canvas" width="1080" height="1350" hidden></canvas>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
