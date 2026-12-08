@@ -35,7 +35,7 @@ Use the exact fields below on the **Submit Project** page (`https://app.joinhand
 - [x] **Judging Criteria Alignment (25% each)**:
   - *Execution (25%)*: Live static deployment on GitHub Pages, zero console errors, verified on desktop (`1440px`) and mobile (`390px` & `320px`).
   - *Creativity (25%)*: Dual-identity "Pressed to Vinyl" concept mapping each 2026 engineering milestone to a real synthesized Rhodes 7th/9th chord via Web Audio API.
-  - *Usefulness / Value (25%)*: Concrete project stories, live app/repo links, interactive 2027 priority poll, and instant `1080×1350` PNG summary card export.
+  - *Usefulness / Value (25%)*: Concrete project stories, live app/repo links, local-only 2027 direction picker, and instant `1080×1350` PNG summary card export.
   - *Polish & Thoughtfulness (25%)*: Adaptive tap-to-reveal drawers (no mobile clipping), 9-segment story progress bar, persistent `localStorage` state, `prefers-reduced-motion` support, and keyboard accessibility.
 - [x] **Notification Reminder**: Watch the email address tied to your Handshake profile for up to 30 days after 12/18/2026—winners must respond within **7 days**.
 
@@ -48,7 +48,7 @@ Use the exact fields below on the **Submit Project** page (`https://app.joinhand
 >
 > This year I bridged two worlds—playing keyboard in Lagos and shipping 72+ repositories across AI RAG systems, 50 revenue-defense simulators, 3D WebGL, and Next.js platforms.
 >
-> Inside the app, you can tap any 2026 project cover to reveal the behind-the-build story, play each track's synthesized Web Audio chord, vote on what I should scale in 2027, and download a custom Wrapped card.
+> Inside the app, you can tap any 2026 project cover to reveal the behind-the-build story, play each track's synthesized Web Audio chord, choose what I should scale in 2027, and download a custom Wrapped card.
 >
 > Spin through it here: https://bawagideon.github.io/gideon-2026-wrapped/
 > Source code: https://github.com/bawagideon/gideon-2026-wrapped
@@ -56,7 +56,7 @@ Use the exact fields below on the **Submit Project** page (`https://app.joinhand
 ### Instagram / X Caption Copy
 > Pressed my 2026 to vinyl 🎛️🎹
 > 7 defining tracks, 72+ shipped repos, 50 simulators, and 7 Web Audio Rhodes chords—all in one phone-friendly interactive story.
-> Tap any project cover to reveal how it was built & vote on what scales in 2027:
+> Tap any project cover to reveal how it was built & choose what scales in 2027:
 > https://bawagideon.github.io/gideon-2026-wrapped/
 
 ---
