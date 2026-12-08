@@ -8,12 +8,7 @@ function loadState() {
     reactions: {},
     userReacted: {},
     pollVote: null,
-    capsules: [
-      {
-        text: "Turn Deep Roots into a daily mobile knowledge habit in 2027",
-        time: "Dec 2026",
-      },
-    ],
+    capsules: [],
   };
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -23,7 +18,7 @@ function loadState() {
       reactions: parsed.reactions || {},
       userReacted: parsed.userReacted || {},
       pollVote: parsed.pollVote || null,
-      capsules: Array.isArray(parsed.capsules) && parsed.capsules.length > 0 ? parsed.capsules : fallback.capsules,
+      capsules: Array.isArray(parsed.capsules) ? parsed.capsules : [],
     };
   } catch {
     return fallback;
@@ -57,11 +52,6 @@ function sanitizeNote(raw) {
     .trim();
 }
 
-function getBaseReactionCount(momentIndex, reactionKey) {
-  const seeds = { shipped: 18, groove: 12, scale: 15, clever: 9 };
-  return (seeds[reactionKey] || 10) + ((momentIndex * 3) % 7);
-}
-
 function renderHeroStats() {
   const container = document.getElementById("hero-stats");
   if (!container) return;
@@ -75,6 +65,34 @@ function renderHeroStats() {
     `
     )
     .join("");
+
+  const heroCopy = document.querySelector(".hero-copy");
+  if (heroCopy && !document.getElementById("chapter-index")) {
+    const index = document.createElement("nav");
+    index.id = "chapter-index";
+    index.className = "chapter-index";
+    index.setAttribute("aria-label", "Jump to a 2026 story track");
+    index.innerHTML = `
+      <div class="chapter-index-head">
+        <span class="chapter-index-kicker">THE LISTENING GUIDE</span>
+        <span class="chapter-index-caption">7 tracks · jump anywhere</span>
+      </div>
+      <div class="chapter-index-list">
+        ${MOMENTS.map((m) => `
+          <a class="chapter-index-item" href="#${m.id}">
+            <span class="chapter-index-number">${m.trackNumber}</span>
+            <span class="chapter-index-copy">
+              <span class="chapter-index-title">${m.title}</span>
+              <span class="chapter-index-month">${m.month}</span>
+            </span>
+            <span class="chapter-index-arrow" aria-hidden="true">↗</span>
+          </a>
+        `).join("")}
+      </div>`;
+    const hint = heroCopy.querySelector(".hero-hint");
+    if (hint) hint.insertAdjacentElement("afterend", index);
+    else heroCopy.appendChild(index);
+  }
 }
 
 function renderMoments(state, synth) {
@@ -87,7 +105,6 @@ function renderMoments(state, synth) {
     const reactionsHtml = REACTION_TYPES.map((r) => {
       const rKey = `${m.id}:${r.key}`;
       const isReacted = Boolean(state.userReacted[rKey]);
-      const count = getBaseReactionCount(idx, r.key) + (state.reactions[rKey] || 0);
       return `
         <button
           type="button"
@@ -98,7 +115,6 @@ function renderMoments(state, synth) {
         >
           <span aria-hidden="true">${r.emoji}</span>
           <span>${r.label}</span>
-          <span class="react-count">${count}</span>
         </button>
       `;
     }).join("");
@@ -237,12 +253,8 @@ function renderMoments(state, synth) {
       state.reactions[compound] = (state.reactions[compound] || 0) + (wasReacted ? -1 : 1);
       saveState(state);
 
-      const idx = MOMENTS.findIndex((m) => m.id === mId);
-      const nextCount = getBaseReactionCount(idx, rKey) + state.reactions[compound];
       reactBtn.classList.toggle("is-reacted", !wasReacted);
       reactBtn.setAttribute("aria-pressed", String(!wasReacted));
-      const countEl = reactBtn.querySelector(".react-count");
-      if (countEl) countEl.textContent = String(nextCount);
       synth.playClick(!wasReacted ? 740 : 520);
     }
   });
@@ -329,12 +341,8 @@ function renderPoll(state, synth) {
   if (!container) return;
 
   const paint = () => {
-    const counts = POLL_DATA.options.map((opt) => opt.baseVotes + (state.pollVote === opt.id ? 1 : 0));
-    const total = counts.reduce((acc, n) => acc + n, 0) || 1;
-
     container.innerHTML = POLL_DATA.options
-      .map((opt, i) => {
-        const pct = Math.round((counts[i] / total) * 100);
+      .map((opt) => {
         const selected = state.pollVote === opt.id;
         return `
           <button
@@ -344,9 +352,8 @@ function renderPoll(state, synth) {
             aria-checked="${selected}"
             data-poll-id="${opt.id}"
           >
-            <span class="poll-fill" style="width: ${pct}%"></span>
             <span class="poll-label">${selected ? "✓ " : ""}${opt.label}</span>
-            <span class="poll-pct">${pct}% (${counts[i]})</span>
+            <span class="poll-pick">${selected ? "YOUR PICK" : "CHOOSE"}</span>
           </button>
         `;
       })
@@ -354,8 +361,8 @@ function renderPoll(state, synth) {
 
     if (statusNote) {
       statusNote.textContent = state.pollVote
-        ? "Your vote is saved in this browser and remains after refreshing. No personal info collected."
-        : "Saved locally in your browser · No account, email, or phone number required.";
+        ? "Your choice is saved only in this browser. It is not a shared or live public vote."
+        : "Choose the direction you would back · Your selection stays on this device only.";
     }
   };
 
@@ -364,12 +371,11 @@ function renderPoll(state, synth) {
   container.addEventListener("click", (ev) => {
     const btn = ev.target.closest("[data-poll-id]");
     if (!btn) return;
-    const chosen = btn.getAttribute("data-poll-id");
-    state.pollVote = chosen;
+    state.pollVote = btn.getAttribute("data-poll-id");
     saveState(state);
     paint();
     synth.playChord([523.25, 659.25, 783.99], { force: synth.enabled, duration: 0.7 });
-    showToast("Vote saved locally!");
+    showToast("Your pick is saved on this device.");
   });
 }
 
@@ -381,6 +387,12 @@ function renderCapsule(state, synth) {
 
   const paintList = () => {
     list.innerHTML = "";
+    if (state.capsules.length === 0) {
+      const empty = document.createElement("li");
+      empty.className = "capsule-empty";
+      empty.textContent = "No notes here yet. Leave the first idea on this device.";
+      list.appendChild(empty);
+    }
     state.capsules.slice(0, 5).forEach((entry) => {
       const li = document.createElement("li");
       li.className = "capsule-item";
@@ -404,7 +416,7 @@ function renderCapsule(state, synth) {
       showToast("Write a short build note first.");
       return;
     }
-    state.capsules.unshift({ text: cleaned, time: "Saved" });
+    state.capsules.unshift({ text: cleaned, time: "This device" });
     state.capsules = state.capsules.slice(0, 6);
     saveState(state);
     input.value = "";
@@ -522,7 +534,7 @@ function setupShareAndExport(synth) {
       const url = window.location.href.split("#")[0];
       const shareData = {
         title: "2026, Pressed to Vinyl — Gideon Bawa",
-        text: "Spin through Gideon Bawa's 2026 Year in Review: 72+ repos, 50 simulators, and interactive Web Audio chords.",
+        text: "Spin through Gideon Bawa's 2026 story: software, AI systems, and music — still unfolding.",
         url,
       };
       try {
